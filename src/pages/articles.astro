@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, fullName } from '../consts';
+import { personLd, websiteLd } from '../schema';
+import { abs } from '../lib';
+
+// 衛教文章頁。目前還沒有文章，先放「整理中」的說明；有文章後再加文章列表。
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    websiteLd,
+    personLd,
+    {
+      '@type': 'CollectionPage',
+      '@id': `${abs('/articles/')}#page`,
+      url: abs('/articles/'),
+      name: `${fullName}的衛教文章`,
+      inLanguage: SITE.lang,
+      isPartOf: { '@id': websiteLd['@id'] },
+      author: { '@id': personLd['@id'] },
+    },
+  ],
+};
+---
+<Base title="衛教文章" description={`${fullName}的麻醉與疼痛衛教文章。`} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">衛教文章</p>
+      <h1>衛教文章</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <p class="lead">文章整理中，敬請期待。</p>
+    </div>
+  </section>
+</Base>

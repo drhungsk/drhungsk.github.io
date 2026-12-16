@@ -1,5 +1,5 @@
 ---
-import { SITE, PERSON, SOCIAL, displayName, fullName, siteName, NOINDEX, SHOW_TODO } from '../consts';
+import { SITE, PERSON, displayName, fullName, siteName, NOINDEX } from '../consts';
 import { u } from '../lib';
 import '../styles/global.css';
 
@@ -8,15 +8,15 @@ interface Props {
   description?: string;
   jsonLd?: object;
 }
-const { title, description = SITE.description, jsonLd } = Astro.props;
+const { title, description = SITE.description || PERSON.bio[0] || '', jsonLd } = Astro.props;
 const fullTitle = title ? `${title}｜${siteName}` : siteName;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: '首頁' },
   { href: '/about/', label: '關於我' },
-  { href: '/links/', label: '社群連結' },
-].filter((n) => n.href !== '/links/' || SOCIAL.length > 0 || SHOW_TODO);
+  { href: '/articles/', label: '衛教文章' },
+];
 const isActive = (href: string) => (href === '/' ? path === u('/') : path.startsWith(u(href)));
 ---
 <!doctype html>
@@ -64,7 +64,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') : path.starts
     </main>
     <footer class="site-footer">
       <div class="wrap foot">
-        <p><strong>{siteName}</strong>{SITE.description && <><br />{SITE.description}</>}</p>
+        <p><strong>{siteName}</strong></p>
         <ul class="foot-links">
           <li><a href={u('/sitemap.xml')}>網站地圖</a></li>
           <li><a href={u('/llms.txt')}>給 AI 的網站說明</a></li>

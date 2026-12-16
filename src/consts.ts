@@ -4,8 +4,8 @@
 
 export const SITE = {
   url: 'https://drhungsk.github.io', // 暫時網址；買好瑋的網域後換掉
-  name: '', // 待填：網站名稱（例如直接用瑋的名字）
-  description: '', // 待填：一句話介紹這個網站
+  name: '洪聖凱醫師｜麻醉與疼痛', // 使用者提供（2026-12-16）
+  description: '', // 留空時用自我介紹第一段當網頁描述
   lang: 'zh-Hant-TW',
 };
 
@@ -17,8 +17,11 @@ export const PERSON = {
   jobTitle: '麻醉科專科醫師／疼痛專科醫師', // 使用者提供
   organizations: ['萬芳醫院'] as string[], // 取自使用者給的現職
   tagline: '', // 待填：首頁的一句話自我介紹
-  bio: [] as string[], // 待填：自我介紹，一段一個字串
-  current: ['萬芳醫院麻醉科專任主治醫師'] as string[], // 使用者提供：現職
+  bio: [
+    '大家好，我是洪聖凱醫師，目前在臺北市立萬芳醫院擔任麻醉科主治醫師，專注於臨床麻醉與疼痛治療。',
+    '手術前為什麼要禁食？全身麻醉和半身麻醉有什麼差別？術後疼痛有哪些方法可以緩解？我想在這裡用好懂的方式，和大家聊聊這些在門診和術前評估時常被問到的問題，讓你和家人更了解麻醉與疼痛治療，也知道有哪些問題可以和醫療團隊討論。',
+  ] as string[], // 使用者提供（2026-12-16），一段一個字串
+  current: ['萬芳醫院麻醉科專任主治醫師', '台灣區域麻醉暨止痛醫學 財務長'] as string[], // 使用者提供：現職（照原文）
   specialties: ['一般手術麻醉', '無痛鏡檢麻醉', '超音波導引區域麻醉', '急慢性疼痛處置', '困難呼吸道處理', '產婦減痛分娩'] as string[], // 使用者提供：專長介紹
   education: ['慈濟大學醫學系畢業'] as string[], // 使用者提供
   alumniOf: ['慈濟大學'] as string[], // 取自學歷
@@ -36,7 +39,7 @@ export const PERSON = {
 
 // 社群連結：網址只填使用者給的。key 可用 facebook / instagram / threads / linkedin / github / website
 export const SOCIAL: { key: string; label: string; name: string; url: string }[] = [
-  // 待填，例如 { key: 'instagram', label: 'Instagram', name: '@帳號', url: 'https://www.instagram.com/帳號/' },
+  { key: 'facebook', label: 'Facebook', name: '', url: 'https://www.facebook.com/share/17W55nDYmK/?mibextid=wwXIfr' }, // 使用者提供（2026-12-16）
 ];
 
 export const SAME_AS: string[] = SOCIAL.map((s) => s.url);
