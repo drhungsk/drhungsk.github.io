@@ -23,6 +23,11 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [websiteLd, personL
                 : <span aria-hidden="true">{s.label.slice(0, 2)}</span>}
             </a>
           ))}
+          {PERSON.orcid && (
+            <a class="icon-link orcid-link" href={`https://orcid.org/${PERSON.orcid}`} rel="me noopener" target="_blank" aria-label="ORCID（另開新視窗）" title={`ORCID ${PERSON.orcid}`}>
+              <span aria-hidden="true">iD</span>
+            </a>
+          )}
         </p>
       </div>
       <figure class="hero-photo">

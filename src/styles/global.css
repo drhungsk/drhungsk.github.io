@@ -127,3 +127,4 @@ h3 { font-size: 20px; }
 .icon-link svg { width: 26px; height: 26px; }
 .icon-link:hover { background: var(--deep); color: var(--on-deep); }
 .icon-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.orcid-link span { font: 700 17px/1 var(--sans); letter-spacing: -.02em; }
