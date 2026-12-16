@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { SITE, PERSON, displayName, fullName } from '../consts';
+import { personLd, websiteLd } from '../schema';
+import { abs, u } from '../lib';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    websiteLd,
+    personLd,
+    {
+      '@type': 'ProfilePage',
+      '@id': `${abs('/about/')}#page`,
+      url: abs('/about/'),
+      name: `${fullName}的介紹`,
+      inLanguage: SITE.lang,
+      isPartOf: { '@id': websiteLd['@id'] },
+      mainEntity: { '@id': personLd['@id'] },
+    },
+  ],
+};
+const sections = [
+  { id: 'now', title: '現職', items: PERSON.current },
+  { id: 'skill', title: '專長', items: PERSON.specialties, pills: true },
+  { id: 'edu', title: '學歷', items: PERSON.education },
+  { id: 'exp', title: '經歷', items: PERSON.experience },
+  { id: 'cert', title: '專科資格', items: PERSON.credentials },
+];
+---
+<Base title="關於我" description={PERSON.bio[0] ?? `${displayName}${PERSON.honorific}介紹：${PERSON.jobTitle}。現職、專長、學歷與經歷。`} jsonLd={jsonLd}>
+  <section class="about-hero">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        {PERSON.image
+          ? <img src={u(PERSON.image)} width="720" height="1080" alt={`${displayName}醫師穿著白袍的形象照`} loading="eager" />
+          : <div class="photo-blank tall" role="img" aria-label="照片待提供"><span>照片<br />待提供</span></div>}
+      </figure>
+      <div>
+        <p class="kicker">關於我</p>
+        <h1>{PERSON.name ? `${PERSON.name} ${PERSON.honorific}` : <Todo label="中文全名" />}</h1>
+        {PERSON.enName && <p class="en-name">{PERSON.enName}</p>}
+        <p class="lead">{[PERSON.jobTitle, ...PERSON.organizations].filter(Boolean).join('・') || <Todo label="職稱與單位" />}</p>
+        {PERSON.bio.length ? PERSON.bio.map((p) => <p>{p}</p>) : <Todo label="自我介紹（幾段文字）" block />}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap facts">
+      {sections.map((s) => (
+        <section class="fact" aria-labelledby={`h-${s.id}`}>
+          <h2 id={`h-${s.id}`}>{s.title}</h2>
+          {s.items.length
+            ? <ul class={s.pills ? 'pills' : undefined}>{s.items.map((x) => <li>{x}</li>)}</ul>
+            : <Todo label={s.title} />}
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

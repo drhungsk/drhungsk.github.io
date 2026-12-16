@@ -1,0 +1,7 @@
+---
+import { SHOW_TODO } from '../consts';
+// 還沒提供的資料，在頁面上顯示成虛線框的「待填」標記
+interface Props { label: string; block?: boolean }
+const { label, block = false } = Astro.props;
+---
+{SHOW_TODO && (block ? <p class="todo">待填：{label}</p> : <span class="todo-pill">待填：{label}</span>)}
