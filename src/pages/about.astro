@@ -43,6 +43,7 @@ const sections = [
         {PERSON.enName && <p class="en-name">{PERSON.enName}</p>}
         <p class="lead">{[PERSON.jobTitle, ...PERSON.organizations].filter(Boolean).join('・') || <Todo label="職稱與單位" />}</p>
         {PERSON.bio.length ? PERSON.bio.map((p) => <p>{p}</p>) : <Todo label="自我介紹（幾段文字）" block />}
+        {PERSON.orcid && <p class="orcid">ORCID：<a href={`https://orcid.org/${PERSON.orcid}`} rel="me noopener" target="_blank">{PERSON.orcid}</a></p>}
       </div>
     </div>
   </section>

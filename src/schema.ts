@@ -24,6 +24,9 @@ export const personLd = clean({
   knowsAbout: PERSON.specialties,
   url: abs('/about/'),
   sameAs: SAME_AS,
+  identifier: PERSON.orcid
+    ? { '@type': 'PropertyValue', propertyID: 'ORCID', value: PERSON.orcid, url: `https://orcid.org/${PERSON.orcid}` }
+    : '',
 });
 
 export const websiteLd = clean({

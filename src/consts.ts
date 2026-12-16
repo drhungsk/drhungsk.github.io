@@ -33,6 +33,7 @@ export const PERSON = {
     '台北慈濟醫院麻醉部臨床研究醫師',
   ] as string[], // 使用者提供
   credentials: ['麻醉科專科醫師', '疼痛專科醫師'] as string[], // 使用者提供
+  orcid: '0000-0002-9905-963X', // 使用者提供（2026-12-16）的 ORCID iD
   image: '/images/portrait.jpg', // 使用者提供的形象照（直式）
   imageSquare: '/images/portrait-square.jpg', // 同一張照片裁成正方形，首頁和分享縮圖用
 };
@@ -42,7 +43,8 @@ export const SOCIAL: { key: string; label: string; name: string; url: string }[]
   { key: 'facebook', label: 'Facebook', name: '', url: 'https://www.facebook.com/share/17W55nDYmK/?mibextid=wwXIfr' }, // 使用者提供（2026-12-16）
 ];
 
-export const SAME_AS: string[] = SOCIAL.map((s) => s.url);
+// 社群帳號與 ORCID 等外部個人頁（給 schema.org sameAs）
+export const SAME_AS: string[] = [...SOCIAL.map((s) => s.url), ...(PERSON.orcid ? [`https://orcid.org/${PERSON.orcid}`] : [])];
 
 // 還沒填名字時，頁面上暫時用這個字代替
 export const displayName = PERSON.name || '瑋';
